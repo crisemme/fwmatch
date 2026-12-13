@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+db/
+out/
+scratch/
+*.jsonl.gz
+*.bin
+*.dat
+*.gpr
+*.rep/
