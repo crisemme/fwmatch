@@ -16,7 +16,7 @@ The synthetic example, tests, documentation and repository ignore rules are publ
 
 ## Recorded matching evidence
 
-Direction for each score below is stock **IC-705 E 1.41 → IC-7300 1.42**, analyzed as raw little-endian ARMv7. These are existing engineering records. The public tests use invented data.
+The results below are query-level outcomes for stock **IC-705 E 1.41 → IC-7300 1.42**, analyzed as raw little-endian ARMv7. These are existing engineering records. The public tests use invented data.
 
 | Truth/source checkpoint | Recorded outcome |
 | --- | --- |
@@ -25,3 +25,5 @@ Direction for each score below is stock **IC-705 E 1.41 → IC-7300 1.42**, anal
 | Expanded pre-freeze truth snapshot `7480591faa457eea31a47015aaabcd7604784148`, evaluated in a later read-only audit | 15 correct, 0 wrong and 1 unresolved out of 16 with one training anchor. The unresolved case was the RTTY key handler. The historical CLI exited zero on this result. The public strict gate treats a miss as a failure. |
 
 The last snapshot added two regression rows after the 14/14 record. The matcher implementation stayed the same. Reverse matching can give different results. No equivalent reverse aggregate is established by these records. The [ICAP semantic matching notes](https://github.com/crisemme/IC7300-ICAP-Port/blob/b57aebcff8a5d1623cb544751026a32c41c139ef/docs/tooling/firmware-semantic-matching.md) retain the project-specific research context.
+
+A subsequent inspection of the same forward mapping found an incorrect function association occupying the expected RTTY destination. The historical regression counted the missed RTTY query and did not query the source of the incorrect pair. Inspecting both endpoints gave 15 true positives, 1 false positive and 1 false negative. Global mapping accuracy remains unknown. See [validation limitations and documented false positives](validation-limitations.md) for the audit scope and evidence.

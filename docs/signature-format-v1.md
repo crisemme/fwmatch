@@ -21,7 +21,7 @@ The matcher uses `format` and `program` directly and carries the rest of the hea
 | `r` | Triples of zero-based instruction index, target address and reference kind. `C` call, `J` flow, `R` read, `W` write, `D` data and `P` a 32-bit value read from an LDR literal pool within the configured half-open address range. |
 | `s` | Referenced string values, with the original exporter truncating each to 64 Java characters. |
 
-The matcher performs unchanged exact, mnemonic, string, call-graph, call-position and n-gram passes, followed by alignment-based data voting. Fuzzy matching is used during resolution. Instruction hashes can collide, and profile differences can change disassembly or features. Code-address resolution uses a four-byte tail estimate and does not model exact function boundaries for every Thumb instruction or discontiguous body.
+The matcher performs exact, mnemonic, string, call-graph, call-position and n-gram passes, followed by alignment-based data voting. The `exact` method uses equality of normalized signatures. The `confidence` output field contains a heuristic score without probability calibration. Fuzzy matching is used during resolution. Instruction hashes can collide, and profile differences can change disassembly or features. Code-address resolution uses a four-byte tail estimate and does not model exact function boundaries for every Thumb instruction or discontiguous body.
 
 ## Training and held-out regression
 
@@ -29,4 +29,4 @@ Use separate tab-separated files with hex source address, hex destination addres
 
 A held-out source endpoint must be absent from every training source column, and a held-out destination endpoint must be absent from every training destination column for that direction. Numerical equality across different images alone does not count as overlap. Avoid training or tuning on the held-out functions, including aliases and interior addresses of those functions. The CLI enforces exact address overlap on both sides. Researchers must check aliasing, function membership and historical separation themselves. For a reverse-direction experiment, explicitly reverse both tables and report that run separately.
 
-`--truth` fails if any expected pair is `WRONG` or `MISS`. The reports retain both counts. Unresolved ordinary `--resolve` queries are allowed.
+`--truth` fails if any supplied expected pair is `WRONG` or `MISS`. The reports retain both counts. Unresolved ordinary `--resolve` queries are allowed. The regression checks only the supplied pairs. See [validation limitations and documented false positives](validation-limitations.md) for a case where an incorrect pair fell outside the regression queries.

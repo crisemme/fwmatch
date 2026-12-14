@@ -22,7 +22,7 @@ python3 fwmatch.py "$FWMATCH_OUT/a.jsonl.gz" "$FWMATCH_OUT/b.jsonl.gz" -o ./scra
 | `FWMATCH_LITERAL_LOW`, `FWMATCH_LITERAL_HIGH` | Half-open range for `P` references, default `0x20000000` to `0x30000000`. Set both to zero to disable the heuristic. |
 | `FWMATCH_TIMEOUT`, `FWMATCH_JOBS`, `GHIDRA_MAXMEM` | Default import analysis timeout 7200 seconds, two workers and 3 GB heap. |
 
-Inspect the analysis messages and exported entry set before comparing real images. A stage can complete with limited analysis coverage. Generic export with seeding disabled allows experimentation with other languages. The release's matching and alignment claims are limited to the validated profile.
+Inspect the analysis messages and exported entry set before comparing real images. A stage can complete with limited analysis coverage. Generic export with seeding disabled allows experimentation with other languages. Matching and alignment were validated primarily on related little-endian 32-bit ARMv7 firmware. See [validation limitations and documented false positives](validation-limitations.md).
 
 ## Historical reference classifier
 
